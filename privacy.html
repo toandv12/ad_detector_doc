@@ -17,7 +17,7 @@
 
   <header class="page-header">
     <div class="container">
-      <span class="badge">Updated: October 30, 2026</span>
+      <span class="badge">Updated: December 22, 2026</span>
       <h1>Privacy Policy</h1>
       <p class="lead">This policy explains how Ad Detector handles data and device permissions.</p>
     </div>
@@ -37,6 +37,8 @@
           <li>Certain permissions and technical components that Android allows the app to inspect, such as whether an app can display over other apps or uses Accessibility.</li>
           <li>Assessment results and scan history stored on the device.</li>
           <li>If the user turns on usage access: which apps came to the foreground in the last 30 minutes (package name, screen name, and time). This is used only by the "Just saw an ad?" screen and is not saved.</li>
+          <li>If the user turns on new-app alerts: about once an hour, which apps were installed since the last check, analyzed the same way as a scan, so the app can show a notification about a new app that needs attention.</li>
+          <li>If Ad Detector crashes, stops responding, or hits an internal error: a crash report, described in section 6.</li>
         </ul>
         <p>This information is used to create a list of apps that need attention and explain the reasons for each assessment.</p>
 
@@ -46,26 +48,28 @@
         <p>Where required by law (for example in the European Economic Area, the United Kingdom, Switzerland, and certain US states), Ad Detector uses Google's User Messaging Platform to ask for consent or show privacy choices before ads are personalized. Users can review or change these choices at any time under <strong>Settings → Privacy options</strong> in the app.</p>
 
         <h2>4. Local Data Processing</h2>
-        <p>App analysis is performed on the device. Ad Detector does not upload the scanned app list, scan history, or app usage data to our servers. Internet access is used by the advertising SDK to request and display ads.</p>
+        <p>App analysis is performed on the device. Ad Detector does not upload the scanned app list, scan history, app usage data, or new-app alert checks to our servers. Internet access is used by the advertising SDK to request and display ads, and by Firebase Crashlytics to send crash reports.</p>
 
         <h2>5. Permissions</h2>
-        <p>Ad Detector uses the following Android capabilities. Only usage access needs the user to turn it on, and none gives access to personal content:</p>
+        <p>Ad Detector uses the following Android capabilities. Only usage access and notifications need the user to turn them on, and none gives access to personal content:</p>
         <ul>
-          <li><strong>Limited app visibility:</strong> Android package queries are used to find launchable apps and apps that declare an Accessibility Service or a boot receiver. Ad Detector does not request the broad <code>QUERY_ALL_PACKAGES</code> permission.</li>
-          <li><strong>Internet and network state:</strong> used to load and display ads through Google Mobile Ads.</li>
+          <li><strong>Limited app visibility:</strong> Android package queries are used to find launchable apps, home screen apps, the browser, and apps that declare an Accessibility Service or a boot receiver. Ad Detector does not request the broad <code>QUERY_ALL_PACKAGES</code> permission.</li>
+          <li><strong>Internet and network state:</strong> used to load and display ads through Google Mobile Ads, and to send crash reports through Firebase Crashlytics.</li>
           <li><strong>Hide other apps' overlays (<code>HIDE_OVERLAY_WINDOWS</code>):</strong> on Android 12 and later, windows drawn by other apps on top of Ad Detector are hidden while Ad Detector is open, to block overlay ads and tap hijacking on its own screens.</li>
           <li><strong>Request uninstall (<code>REQUEST_DELETE_PACKAGES</code>):</strong> lets the app open Android's own uninstall confirmation for an app the user chooses. Ad Detector cannot remove any app by itself; Android always asks the user to confirm.</li>
           <li><strong>Usage access (<code>PACKAGE_USAGE_STATS</code>):</strong> optional, and only read after the user turns on "Usage access" for Ad Detector in Android settings. The "Just saw an ad?" screen reads which apps came to the foreground in the last 30 minutes (package name, screen name, and time) to find the app that just showed a full-screen ad. This is processed on the device, is not stored, and is never sent off the device. Users can turn usage access off at any time in Android settings.</li>
+          <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) and background checks:</strong> optional and off by default. When the user turns on "Alert me about risky new apps", Android asks for permission to show notifications, and the app schedules a check about once an hour (using Android's WorkManager) that looks only at apps installed since the previous check. It notifies only when a new app shows risk signs. The check runs on the device and sends nothing off it. Users can turn this off in Ad Detector's settings or block its notifications in Android settings.</li>
           <li><strong>Quick Settings tile:</strong> an optional "Just saw an ad?" button the user can add to Quick Settings. It only opens Ad Detector.</li>
           <li><strong>System settings links:</strong> the app may open relevant Android settings pages so users can review another app's information or permissions.</li>
         </ul>
         <p>Ad Detector cannot grant itself permissions or change another app's permissions without user action in Android settings.</p>
 
         <h2>6. Third-Party Services</h2>
-        <p>The released version uses Google Mobile Ads (AdMob) to display advertising. Google may collect and process information as described in the <a href="https://policies.google.com/privacy"><strong>Google Privacy Policy</strong></a> and <a href="https://policies.google.com/technologies/ads"><strong>Google advertising policies</strong></a>. Ad Detector does not currently integrate Firebase Analytics or Firebase Crashlytics.</p>
+        <p>The released version uses Google Mobile Ads (AdMob) to display advertising. Google may collect and process information as described in the <a href="https://policies.google.com/privacy"><strong>Google Privacy Policy</strong></a> and <a href="https://policies.google.com/technologies/ads"><strong>Google advertising policies</strong></a>.</p>
+        <p>The released version also uses Firebase Crashlytics, a Google service, to find and fix errors in Ad Detector. A crash report contains technical details of the error, the time it happened, the app version, the device model and state (such as free memory and screen orientation), the Android version, and an identifier created for this installation of the app. Ad Detector does not add the scanned app list or scan history to these reports, although the text of an error can sometimes name an app involved in it. See <a href="https://firebase.google.com/support/privacy"><strong>Privacy and Security in Firebase</strong></a>. Ad Detector does not integrate Firebase Analytics.</p>
 
         <h2>7. Data Retention and Deletion</h2>
-        <p>Scan history and the list of trusted apps (apps the user chooses to hide from scan results) are stored locally. Users can clear scan history in Ad Detector's settings or erase all local data through the app information page in Android settings. Data processed by Google for advertising is retained according to Google's policies and user controls.</p>
+        <p>Scan history and the list of trusted apps (apps the user chooses to hide from scan results) are stored locally. Users can clear scan history in Ad Detector's settings or erase all local data through the app information page in Android settings. Data processed by Google for advertising is retained according to Google's policies and user controls. Firebase Crashlytics keeps crash reports for about 90 days.</p>
 
         <h2>8. Security</h2>
         <p>We apply reasonable measures to limit unauthorized access. However, no method of data storage or transmission can guarantee absolute security.</p>
